@@ -1,0 +1,20 @@
+# Deployed by Dokploy (project "mealie") at https://mealie.quantception.nl.
+# Builds Mealie from this fork's source with docker/Dockerfile, target "quantception".
+services:
+  mealie:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: quantception
+    restart: unless-stopped
+    expose:
+      - "9000"
+    environment:
+      ALLOW_SIGNUP: "false"
+      TZ: Europe/Amsterdam
+      BASE_URL: https://mealie.quantception.nl
+    volumes:
+      - mealie-data:/app/data
+
+volumes:
+  mealie-data:

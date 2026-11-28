@@ -170,3 +170,15 @@ COPY ./docker/entry.sh $MEALIE_HOME/run.sh
 
 RUN chmod +x $MEALIE_HOME/run.sh
 ENTRYPOINT ["/app/run.sh"]
+
+###############################################
+# Quantception: production image plus a one-time demo seed on first start
+# (Mealie's bundled foods/units and the sample recipes from tests/data/migrations).
+# Built by docker-compose.quantception.yml with target "quantception".
+###############################################
+FROM production AS quantception
+COPY ./tests/data/migrations/mealie.zip ./tests/data/migrations/chowdown.zip $MEALIE_HOME/demo-seed/
+COPY ./docker/quantception/demo_seed.py $MEALIE_HOME/demo_seed.py
+COPY ./docker/quantception/start.sh $MEALIE_HOME/start.sh
+RUN chmod +x $MEALIE_HOME/start.sh
+ENTRYPOINT ["/app/start.sh"]
